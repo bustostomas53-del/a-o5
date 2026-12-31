@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Tus entradas para JUEVES 31.12 - BRONX NYE - BAHIA BLANCA están confirmadas!</title>
+  <style>
+    /* Reset y base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-outer: #09090b;
+      --bg-gmail: #131314;
+      --bg-pill: #2b2c2f;
+      --bg-pill-hover: #38393e;
+      --bg-card-outer: #18181b;
+      --bg-card-inner: #1c1d22;
+      --border-subtle: #2a2b31;
+      --border-notice: #3a3b42;
+      --text-primary: #f2f2f2;
+      --text-secondary: #c7c8ce;
+      --text-muted: #9aa0a6;
+      --text-dim: #8d8e98;
+      --accent-blue-badge-bg: #18489c;
+      --accent-blue-badge-text: #dbe8ff;
+      --accent-sky: #7fcfff;
+      --accent-sky-hover: #99d9ff;
+      --accent-sky-text: #0b2333;
+      --accent-link-purple: #d6b4fc;
+      --accent-link-blue: #8ab4f8;
+      --accent-pink: #e0569c;
+      --accent-star: #fbbf24;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-gmail);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 84px; /* Espacio para la barra inferior fija */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        background-color: var(--bg-outer);
+        padding: 20px 12px 96px;
+        gap: 16px;
+      }
+    }
+
+    /* 1. PANEL DE EDICIÓN SUPERIOR (limpio, sin puntito verde ni título 'Editor en tiempo real') */
+    .editor-wrapper {
+      width: 100%;
+      max-width: 420px;
+      padding: 12px 12px 6px;
+    }
+
+    @media (min-width: 640px) {
+      .editor-wrapper {
+        padding: 0;
+      }
+    }
+
+    .editor-panel {
+      background-color: var(--bg-card-outer);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group.full {
+      grid-column: span 2;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background-color: var(--bg-gmail);
+      border: 1px solid #323339;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 2px rgba(127, 207, 255, 0.15);
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 9999px;
+      background-color: var(--bg-pill);
+      color: #e3e3e3;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #3a3b42;
+      transition: background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-upload:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    .btn-upload svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-hide-editor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid #3a3b42;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-hide-editor:hover {
+      background-color: var(--bg-pill);
+      color: #ffffff;
+    }
+
+    .reopen-editor-btn {
+      display: none;
+      margin: 10px auto 0;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: var(--bg-card-outer);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .reopen-editor-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reopen-editor-btn:hover {
+      color: var(--text-primary);
+      border-color: #3a3b42;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Contenedor tipo iPhone / Gmail Dark Mode */
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-gmail);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .phone-frame {
+        border-radius: 32px;
+        border: 1px solid #27272a;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    /* 2. BARRA SUPERIOR DE GMAIL */
+    .gmail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px 8px;
+      background-color: var(--bg-gmail);
+    }
+
+    .icon-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--bg-pill);
+      color: #e3e3e3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .icon-circle-btn:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    .topbar-pill {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 6px;
+      border-radius: 9999px;
+      background-color: var(--bg-pill);
+    }
+
+    .topbar-pill button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #e3e3e3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .topbar-pill button:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    /* Asunto y etiqueta */
+    .subject-section {
+      padding: 8px 16px 16px;
+    }
+
+    .subject-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .subject-title {
+      font-size: 21px;
+      line-height: 1.32;
+      font-weight: 400;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .star-btn {
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      color: #c4c7c5;
+      cursor: pointer;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .star-btn:active {
+      transform: scale(0.9);
+    }
+
+    .star-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .inbox-badge-wrap {
+      margin-top: 8px;
+    }
+
+    .inbox-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--accent-blue-badge-bg);
+      color: var(--accent-blue-badge-text);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Contenedor del mensaje */
+    .message-wrapper {
+      margin: 0 8px 14px;
+      background-color: var(--bg-card-outer);
+      border: 1px solid #242428;
+      border-radius: 20px;
+      padding: 16px 12px 20px;
+    }
+
+    /* Cabecera del remitente */
+    .sender-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .sender-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .sender-avatar {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--accent-pink);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .sender-meta {
+      min-width: 0;
+    }
+
+    .sender-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sender-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sender-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .to-me-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      background: transparent;
+      border: none;
+      color: #b4b7bb;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .to-me-btn:hover {
+      color: #ffffff;
+    }
+
+    .to-me-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .to-me-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .sender-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .sender-actions button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #c4c7c5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .sender-actions button:hover {
+      background-color: var(--bg-pill);
+    }
+
+    /* Recuadro desplegable TLS */
+    .details-box {
+      display: none;
+      margin: 12px 4px 0;
+      padding: 14px;
+      border-radius: 16px;
+      background-color: var(--bg-gmail);
+      border: 1px solid #2d2e33;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .details-box.open {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .details-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .details-key {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .details-val {
+      color: #e3e3e3;
+      word-break: break-word;
+    }
+
+    .tls-lock-cell {
+      display: flex;
+      justify-content: center;
+      color: #c4c7c5;
+      padding-top: 2px;
+    }
+
+    .tls-link {
+      color: var(--accent-link-blue);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .tls-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 3. CUERPO DEL CORREO DE FLASHPASS */
+    .flashpass-card {
+      margin-top: 16px;
+      background-color: var(--bg-card-inner);
+      border-radius: 14px;
+      padding: 28px 20px 32px;
+      color: #e4e4e7;
+    }
+
+    .fp-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 45%, #4f2bff 0%, #241068 55%, #09061a 100%);
+      box-shadow: 0 4px 18px rgba(82, 48, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .fp-greeting {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .fp-headline {
+      font-size: 31px;
+      line-height: 1.12;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .fp-order {
+      font-size: 14px;
+      color: #a6a8b1;
+      margin-bottom: 24px;
+    }
+
+    /* Póster del evento */
+    .poster-container {
+      width: 100%;
+      background-color: var(--bg-card-outer);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster-img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    /* Info del evento */
+    .event-info {
+      margin-bottom: 22px;
+    }
+
+    .event-title {
+      font-size: 20px;
+      line-height: 1.28;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .event-venue {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .event-date {
+      font-size: 14px;
+      color: #d1d2d8;
+      margin-bottom: 2px;
+    }
+
+    .event-address {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #9b9ca6;
+    }
+
+    /* Botón blanco píldora */
+    .btn-white-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      color: #111214;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-white-pill:hover {
+      background-color: #e4e4e7;
+    }
+
+    /* Aviso de seguridad QR bloqueado */
+    .notice-box {
+      border: 1px solid var(--border-notice);
+      background-color: var(--bg-card-inner);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-img {
+      width: 176px;
+      height: 176px;
+      display: block;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .notice-box p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .notice-box strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .fp-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .fp-text strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Botón oscuro píldora */
+    .btn-dark-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background-color: #333438;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 28px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-dark-pill:hover {
+      background-color: #3f4046;
+    }
+
+    .fp-support {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .fp-support p:first-child {
+      margin-bottom: 4px;
+    }
+
+    .fp-link {
+      color: var(--accent-link-purple);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .fp-link:hover {
+      color: #ffffff;
+    }
+
+    /* Descarga la app */
+    .app-download {
+      margin-bottom: 28px;
+    }
+
+    .app-download-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #000000;
+      border: 1px solid #686a73;
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .store-badge:hover {
+      background-color: #18181b;
+    }
+
+    .store-badge-sub {
+      font-size: 8px;
+      color: #d4d4d8;
+      line-height: 1;
+    }
+
+    .store-badge-main {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .fp-divider {
+      border: none;
+      border-top: 1px solid #2c2d35;
+      margin-bottom: 20px;
+    }
+
+    .fp-footer {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #9b9ca6;
+    }
+
+    .fp-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .fp-footer-email {
+      margin-bottom: 12px;
+    }
+
+    .fp-footer-legal {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* 4. BARRA INFERIOR FIJA DE GMAIL */
+    .gmail-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 12px max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, #131314 75%, rgba(19, 19, 20, 0.92));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 50;
+    }
+
+    .bottom-pill-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 9999px;
+      border: none;
+      background-color: var(--accent-sky);
+      color: var(--accent-sky-text);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .bottom-pill-btn:hover {
+      background-color: var(--accent-sky-hover);
+    }
+
+    .bottom-emoji-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--accent-sky);
+      color: var(--accent-sky-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .bottom-emoji-btn:hover {
+      background-color: var(--accent-sky-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANEL DE EDICIÓN SUPERIOR (sin puntito verde ni texto 'Editor en tiempo real') -->
+  <section class="editor-wrapper" id="editorWrapper" aria-label="Personalización de datos">
+    <div class="editor-panel">
+      <div class="editor-grid">
+        <div class="field-group full">
+          <label class="field-label" for="inputName">Nombre y apellido</label>
+          <input class="field-input" id="inputName" type="text" value="Diamela Bustos" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inputDni">DNI</label>
+          <input class="field-input" id="inputDni" type="text" value="45.123.456" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inputOrder">Número de orden</label>
+          <input class="field-input" id="inputOrder" type="text" value="3375681" />
+        </div>
+        <div class="field-group full">
+          <label class="field-label" for="inputEmail">Correo electrónico</label>
+          <input class="field-input" id="inputEmail" type="email" value="diamela.bustos@gmail.com" />
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" class="btn-hide-editor" id="hideEditorBtn">
+          Ocultar / Eliminar editor
+        </button>
+        <label class="btn-upload" for="qrUpload">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Cambiar QR
+        </label>
+        <input class="hidden-input" id="qrUpload" type="file" accept="image/*" />
+        <label class="btn-upload" for="imageUpload">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Cambiar imagen
+        </label>
+        <input class="hidden-input" id="imageUpload" type="file" accept="image/*" />
+      </div>
+    </div>
+    <button type="button" class="reopen-editor-btn" id="reopenEditorBtn">
+      Mostrar editor
+    </button>
+  </section>
+
+  <!-- INTERFAZ GMAIL MODO OSCURO -->
+  <main class="phone-frame">
+
+    <!-- Barra superior -->
+    <header class="gmail-topbar">
+      <button type="button" class="icon-circle-btn" aria-label="Volver">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div class="topbar-pill">
+        <button type="button" aria-label="Archivar">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4l2 2 2-2m-2-2v4" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Borrar">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Marcar como no leído">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Más opciones">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="6" cy="12" r="1.75" />
+            <circle cx="12" cy="12" r="1.75" />
+            <circle cx="18" cy="12" r="1.75" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Asunto y etiqueta -->
+    <section class="subject-section">
+      <div class="subject-row">
+        <h1 class="subject-title">
+          ¡Tus entradas para JUEVES 31.12 - BRONX NYE - BAHIA BLANCA están confirmadas!
+        </h1>
+        <button type="button" class="star-btn" id="starBtn" aria-label="Destacar">
+          <svg id="starIcon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+        </button>
+      </div>
+      <div class="inbox-badge-wrap">
+        <span class="inbox-badge">Recibidos</span>
+      </div>
+    </section>
+
+    <!-- Contenedor redondeado del mensaje -->
+    <section class="message-wrapper">
+
+      <!-- Cabecera del remitente -->
+      <div class="sender-header">
+        <div class="sender-left">
+          <div class="sender-avatar">F</div>
+          <div class="sender-meta">
+            <div class="sender-name-row">
+              <span class="sender-name">FlashPass</span>
+              <span class="sender-date">28 dic</span>
+            </div>
+            <button type="button" class="to-me-btn" id="senderDetailsBtn" aria-expanded="false">
+              <span>para me</span>
+              <svg class="to-me-chevron" id="chevronIcon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sender-actions">
+          <button type="button" aria-label="Reaccionar">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5s1.25 1.75 3.5 1.75 3.5-1.75 3.5-1.75" />
+              <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
+              <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Responder">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v4M3 10l5-5m-5 5l5 5" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Más opciones">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="6" cy="12" r="1.5" />
+              <circle cx="12" cy="12" r="1.5" />
+              <circle cx="18" cy="12" r="1.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recuadro desplegable TLS -->
+      <div class="details-box" id="emailDetailsBox">
+        <div class="details-row">
+          <span class="details-key">De</span>
+          <span class="details-val">FlashPass &nbsp;compras@flashpass.com.ar</span>
+        </div>
+        <div class="details-row">
+          <span class="details-key">Para</span>
+          <span class="details-val" id="displayEmail">diamela.bustos@gmail.com</span>
+        </div>
+        <div class="details-row">
+          <span class="details-key">Fecha</span>
+          <span class="details-val">28 de dic de 2026, 21:47</span>
+        </div>
+        <div class="details-row">
+          <span class="details-key">DNI titular</span>
+          <span class="details-val" id="displayDni">45.123.456</span>
+        </div>
+        <div class="details-row">
+          <div class="tls-lock-cell">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 9h-1V7a4 4 0 00-8 0v2H7a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2v-8a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z" />
+            </svg>
+          </div>
+          <div class="details-val">
+            <div>Encriptación estándar (TLS)</div>
+            <a href="javascript:void(0)" class="tls-link">Más información</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuerpo del correo de FlashPass -->
+      <article class="flashpass-card">
+        <div class="fp-logo" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <path d="M18 14L50 14L44 24L25 24L23 30L39 30L34 39L21 39L16 53L11 53L18 14Z" fill="#FFFFFF" />
+            <path d="M16 14L49 14L45 21L18 21L16 14Z" fill="#E9E4FF" opacity="0.85" />
+          </svg>
+        </div>
+
+        <p class="fp-greeting" id="displayGreeting">¡Hola Diamela Bustos!</p>
+        <h2 class="fp-headline">Se confirmó tu compra</h2>
+        <p class="fp-order">Orden #<span id="displayOrder">3375681</span></p>
+
+        <!-- Póster del evento -->
+        <div class="poster-container">
+          <img
+            id="posterImage"
+            class="poster-img"
+            src="GEM_PHOTO_00A314F4-C120-420E-9C47-73E1D72D5400_L0_001_recent_photo_9BEA385E-7E72-4E7C-A658-9F027A729006.jpg"
+            alt="Bronx Bahía Blanca - Fiesta de Año Nuevo - New Year's Eve 2027"
+            onerror="this.onerror=null; this.src='https://placehold.co/280x490/1c1d22/e4e4e7?text=Bronx+NYE+2027';"
+          />
+        </div>
+
+        <!-- Datos del evento -->
+        <div class="event-info">
+          <h3 class="event-title">JUEVES 31.12 - BRONX NYE - BAHIA BLANCA</h3>
+          <p class="event-venue">Bronx Social Club</p>
+          <p class="event-date">1 de January de 2027, 01:00</p>
+          <p class="event-address">Casanova 888, Bahía Blanca, Provincia de Buenos Aires, Argentina</p>
+        </div>
+
+        <button type="button" class="btn-white-pill">Acceder a mis tickets</button>
+
+        <!-- Código QR centrado sobre fondo blanco redondeado -->
+        <div class="notice-box">
+          <div class="qr-card">
+            <img
+              id="qrImage"
+              class="qr-img"
+              src="GEM_PHOTO_74153A5B-62DA-409D-BA95-0647B2BFA3F6_L0_001_recent_photo_F39B10CE-7ABB-4D5D-A2D6-F65790989A35.jpg"
+              alt="Código QR de entrada"
+              onerror="this.onerror=null; this.src='https://placehold.co/176x176/ffffff/111214?text=QR';"
+            />
+          </div>
+        </div>
+
+        <p class="fp-text">
+          Por favor, asegurate de llevar una identificación válida junto con tu ticket.
+        </p>
+
+        <p class="fp-text">
+          Si no podés ir al evento, ¡no te preocupes! <strong>Vendé tus tickets a través de nuestro mercado de reventa oficial</strong>
+        </p>
+
+        <button type="button" class="btn-dark-pill">Revender mis tickets</button>
+
+        <div class="fp-support">
+          <p>¡Gracias por tu compra!</p>
+          <p>¿Tenés alguna pregunta sobre tu compra?</p>
+          <a href="javascript:void(0)" class="fp-link">Contactar soporte</a>
+        </div>
+
+        <div class="app-download">
+          <h4 class="app-download-title">Descargá la app de FlashPass</h4>
+          <div class="store-badges">
+            <a href="javascript:void(0)" class="store-badge">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.18.65-2.88 1.48-.62.72-1.17 1.9-.99 3.02 1.1.08 2.18-.55 2.86-1.37z" />
+              </svg>
+              <div>
+                <div class="store-badge-sub">Descárgalo en el</div>
+                <div class="store-badge-main">App Store</div>
+              </div>
+            </a>
+
+            <a href="javascript:void(0)" class="store-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 01-.61-1.44V3.254c0-.56.23-1.066.609-1.44z" fill="#32BBFF" />
+                <path d="M17.27 8.522L13.792 12l3.478 3.478 3.928-2.238a1.425 1.425 0 000-2.48l-3.928-2.238z" fill="#FFCE00" />
+                <path d="M3.609 22.186L13.792 12l3.478 3.478L5.32 22.288a1.99 1.99 0 01-1.71-.102z" fill="#F14336" />
+                <path d="M17.27 8.522L5.32 1.712a1.99 1.99 0 00-1.71.102L13.792 12l3.478-3.478z" fill="#00F076" />
+              </svg>
+              <div>
+                <div class="store-badge-sub" style="text-transform: uppercase;">Descargar en</div>
+                <div class="store-badge-main">Google Play</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <hr class="fp-divider" />
+
+        <footer class="fp-footer">
+          <div class="fp-footer-links">
+            <a href="javascript:void(0)" class="fp-link">Sitio web</a>
+            <a href="javascript:void(0)" class="fp-link">Privacidad</a>
+            <a href="javascript:void(0)" class="fp-link">Términos</a>
+          </div>
+          <p>¿Necesitás ayuda? Escribinos a</p>
+          <p class="fp-footer-email">
+            <a href="javascript:void(0)" class="fp-link">info@flashpass.com.ar</a>
+          </p>
+          <p class="fp-footer-legal">© 2026 FlashPass S.R.L. • CUIT 30-71754335-8</p>
+          <p class="fp-footer-legal">Ciudad Autónoma de Buenos Aires, Argentina</p>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR FIJA DE GMAIL -->
+  <nav class="gmail-bottom-bar" aria-label="Acciones de respuesta">
+    <button type="button" class="bottom-pill-btn">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v4M3 10l5-5m-5 5l5 5" />
+      </svg>
+      Responder
+    </button>
+
+    <button type="button" class="bottom-pill-btn">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v4m15-9l-5-5m5 5l-5 5" />
+      </svg>
+      Reenviar
+    </button>
+
+    <button type="button" class="bottom-emoji-btn" aria-label="Reaccionar">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5s1.25 1.75 3.5 1.75 3.5-1.75 3.5-1.75" />
+        <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+  </nav>
+
+  <script>
+    // Toggle desplegable "para me" (detalles TLS)
+    const senderDetailsBtn = document.getElementById('senderDetailsBtn');
+    const emailDetailsBox = document.getElementById('emailDetailsBox');
+    const chevronIcon = document.getElementById('chevronIcon');
+
+    senderDetailsBtn.addEventListener('click', () => {
+      const isOpen = emailDetailsBox.classList.toggle('open');
+      chevronIcon.classList.toggle('open', isOpen);
+      senderDetailsBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Toggle estrella de favoritos
+    const starBtn = document.getElementById('starBtn');
+    const starIcon = document.getElementById('starIcon');
+    let isStarred = false;
+
+    starBtn.addEventListener('click', () => {
+      isStarred = !isStarred;
+      if (isStarred) {
+        starIcon.setAttribute('fill', '#fbbf24');
+        starIcon.setAttribute('stroke', '#fbbf24');
+      } else {
+        starIcon.setAttribute('fill', 'none');
+        starIcon.setAttribute('stroke', 'currentColor');
+      }
+    });
+
+    // Sincronización en tiempo real de campos editables
+    const inputName = document.getElementById('inputName');
+    const inputDni = document.getElementById('inputDni');
+    const inputEmail = document.getElementById('inputEmail');
+    const inputOrder = document.getElementById('inputOrder');
+    const imageUpload = document.getElementById('imageUpload');
+
+    const displayGreeting = document.getElementById('displayGreeting');
+    const displayDni = document.getElementById('displayDni');
+    const displayEmail = document.getElementById('displayEmail');
+    const displayOrder = document.getElementById('displayOrder');
+    const posterImage = document.getElementById('posterImage');
+
+    inputName.addEventListener('input', (e) => {
+      const val = e.target.value.trim() || 'Diamela Bustos';
+      displayGreeting.textContent = `¡Hola ${val}!`;
+    });
+
+    inputDni.addEventListener('input', (e) => {
+      displayDni.textContent = e.target.value.trim() || '45.123.456';
+    });
+
+    inputEmail.addEventListener('input', (e) => {
+      displayEmail.textContent = e.target.value.trim() || 'diamela.bustos@gmail.com';
+    });
+
+    inputOrder.addEventListener('input', (e) => {
+      const clean = e.target.value.trim().replace(/^#/, '') || '3375681';
+      displayOrder.textContent = clean;
+    });
+
+    // Cargar imagen local para el póster usando FileReader
+    imageUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target && event.target.result) {
+          posterImage.src = event.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Cargar imagen local para el código QR usando FileReader
+    const qrUpload = document.getElementById('qrUpload');
+    const qrImage = document.getElementById('qrImage');
+
+    qrUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target && event.target.result) {
+          qrImage.src = event.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Ocultar / eliminar el panel de edición con opción discreta de reabrir
+    const editorPanel = document.querySelector('.editor-panel');
+    const hideEditorBtn = document.getElementById('hideEditorBtn');
+    const reopenEditorBtn = document.getElementById('reopenEditorBtn');
+
+    hideEditorBtn.addEventListener('click', () => {
+      editorPanel.style.display = 'none';
+      reopenEditorBtn.classList.add('visible');
+    });
+
+    reopenEditorBtn.addEventListener('click', () => {
+      editorPanel.style.display = '';
+      reopenEditorBtn.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
